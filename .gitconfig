@@ -1,0 +1,25 @@
+[user]
+        name = Tim LeMaster
+        email = timothy.lemaster@gifthealth.com
+[pull]
+        ff = only
+[alias]
+        co = checkout
+        cb = rev-parse --abbrev-ref HEAD
+        pup = "!git push -u origin $(git cb)"
+        sha = rev-parse --short HEAD
+        clbr = ! git fetch -p && git branch -vv | awk '/: gone]/{print $1}' | xargs git branch -d
+        pm = ! git co main && git pull && git clbr
+        rbm = ! git co main && git pull && git co - && git rebase main
+[merge]
+        tool = vscode
+[mergetool "vscode"]
+        cmd = code --wait $MERGED
+[diff]
+        tool = vscode
+[difftool "vscode"]
+        cmd = code --wait --diff $LOCAL $REMOTE
+[fetch]
+        prune = true
+[credential "https://git.heroku.com"]
+	helper = !heroku git:credentials
